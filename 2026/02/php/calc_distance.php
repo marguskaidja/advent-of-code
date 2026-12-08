@@ -1,16 +1,15 @@
 <?php
-    $waypointDistances = [
-        'r' => 0,
-        'o' => 1,
-        'y' => 2, 
-        'g' => 3,
-        'b' => 4,
-        'v' => 5
-    ];
 
     function calc_distance (string $program)
     {
-        global $waypointDistances;
+        $waypointDistances = [
+            'r' => 0,
+            'o' => 1,
+            'y' => 2, 
+            'g' => 3,
+            'b' => 4,
+            'v' => 5
+        ];
 
         $distance = 0;
         $curWaypoint = 'r';
