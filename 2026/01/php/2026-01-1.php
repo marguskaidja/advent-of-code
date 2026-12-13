@@ -21,7 +21,7 @@
 	arsort($counts);
 	$counts = array_keys($counts);
 
-	if ($counts < 3) {
+	if (count($counts) < 3) {
 		throw new Exception("less than 3 ID's in total");
 	}
 
