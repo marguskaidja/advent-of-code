@@ -1,7 +1,7 @@
 #![allow(unused)]
 
-mod read_grid;
-mod read_file;
+pub mod read_grid;
+pub mod read_file;
 
 use std::io;
 use crate::read_grid::read_grid;

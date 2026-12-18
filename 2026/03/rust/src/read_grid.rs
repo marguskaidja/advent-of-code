@@ -16,7 +16,7 @@ pub fn read_grid() -> Vec<Vec<bool>> {
         grid.push(ln_vec);
 
         for ch in ln_str.as_bytes() {
-            if *ch as char == '#' {
+            if *ch == '#' as u8 {
                 grid[y][x] = true;
             }
 
@@ -41,6 +41,17 @@ pub fn scan_straight_squares_from_this_pos(grid: &Vec<Vec<bool>>, y: usize, x: u
     count
 }
 
+#[inline]
+fn is_square_corner(grid: &Vec<Vec<bool>>, y: i32, x: i32) -> bool {
+    let glen = grid.len() as i32;
+
+    if  y >= 0 && x >= 0 && y < glen && x < glen {
+        return grid[y as usize][x as usize];
+    }
+
+    false
+}
+
 pub fn scan_rotated_squares_from_this_pos(grid: &Vec<Vec<bool>>, y: usize, x: usize) -> usize {
     let mut count = 0;
     let glen = grid.len() as i32;
@@ -60,15 +71,11 @@ pub fn scan_rotated_squares_from_this_pos(grid: &Vec<Vec<bool>>, y: usize, x: us
             if bottom_left_x < 0 {
                 break;
             }
-            if  top_right_y >= 0 && top_right_x >= 0 && top_right_y < glen && top_right_x < glen &&
-                bottom_right_y >= 0 && bottom_right_x >= 0 && bottom_right_y < glen && bottom_right_x < glen &&
-                bottom_left_y >= 0 && bottom_left_x >= 0 && bottom_left_y < glen && bottom_left_x < glen {
 
-                if grid[top_right_y as usize][top_right_x as usize] &&
-                    grid[bottom_right_y as usize][bottom_right_x as usize] &&
-                    grid[bottom_left_y as usize][bottom_left_x as usize] {
-                    count += 1;
-                }
+            if  is_square_corner(grid, top_right_y, top_right_x) &&
+                is_square_corner(grid, bottom_right_y, bottom_right_x) &&
+                is_square_corner(grid, bottom_left_y, bottom_left_x) {
+                count += 1;
             }
 
             top_right_y+=1;
